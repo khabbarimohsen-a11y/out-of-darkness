@@ -256,6 +256,7 @@
   .story .date{font-size:.85rem; color:var(--gold); font-weight:600; letter-spacing:.08em; text-transform:uppercase}
   .story h3{font-family:"Cormorant Garamond", Georgia, serif; font-size:1.55rem; margin:.4rem 0 .5rem; line-height:1.2}
   .story p{color:var(--muted); margin:0}
+  .story p + p{margin-top:.9rem}
   .empty-state{
     border:1.5px dashed var(--line); border-radius:var(--radius);
     padding:2.6rem 1.8rem; text-align:center; max-width:640px; margin-inline:auto;
@@ -523,9 +524,11 @@
   ];
 
   var STORIES = [
-    /* Example shape for a future story:
-    { date: "January 2027", title: "…", text: "…" }
-    */
+    {
+      date: "December 16, 2026",
+      title: "Look Back to Keep Going",
+      text: "If you are discouraged, you can look back and see how far you have come. I normally don't suggest thinking about the past, because the past is in the past, and you should lock the door to the past. That is what I am doing right now — but sometimes looking at your journey gives you encouragement to continue. You could handle difficult situations, so you can handle whatever is thrown at you in the future."
+    }
   ];
 
   function esc(s){
@@ -662,11 +665,16 @@
       '</div>';
   } else {
     stList.innerHTML = '<div class="stories-grid">' + STORIES.map(function(st){
+      /* Blank lines in the reflection text become separate paragraphs,
+         so a longer piece keeps its shape instead of one wall of text. */
+      var paragraphs = String(st.text).split(/\n\s*\n/).map(function(par){
+        return '<p>' + esc(par.trim()).replace(/\n/g, "<br>") + '</p>';
+      }).join("");
       return (
         '<article class="story">' +
           '<p class="date">' + esc(st.date) + '</p>' +
           '<h3>' + esc(st.title) + '</h3>' +
-          '<p>' + esc(st.text) + '</p>' +
+          paragraphs +
         '</article>'
       );
     }).join("") + '</div>';
