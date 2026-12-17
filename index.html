@@ -361,7 +361,7 @@
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
           Listen to Episode 1
         </a>
-        <a class="btn btn-ghost" href="https://khabbarimohsen.podbean.com/" target="_blank" rel="noopener">All episodes on Podbean ↗</a>
+        <a class="btn btn-ghost" href="https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7" target="_blank" rel="noopener">All episodes on Spotify ↗</a>
         <a class="btn btn-ghost" href="#stories">Latest stories</a>
       </div>
     </div>
@@ -422,10 +422,10 @@
     <div class="section-head">
       <hr class="rule" />
       <h2 id="episodes-heading">Podcast episodes</h2>
-      <p>Press play right here, or listen on Podbean.</p>
+      <p>Press play right here, or listen on Spotify.</p>
     </div>
     <div id="episodes-list"></div>
-    <p class="more-note">New episodes will appear here as they are released. The journey is just beginning. You can also follow the show on its <a href="https://khabbarimohsen.podbean.com/" target="_blank" rel="noopener">main podcast page on Podbean ↗</a>.</p>
+    <p class="more-note">New episodes will appear here as they are released. The journey is just beginning. You can also follow the show on its <a href="https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7" target="_blank" rel="noopener">main podcast page on Spotify ↗</a>.</p>
   </div>
 </section>
 
@@ -502,7 +502,7 @@
       <a href="#stories">Latest Stories</a>
       <a href="#episodes">Episodes</a>
       <a href="#reach-out">Reach Out</a>
-      <a href="https://khabbarimohsen.podbean.com/" target="_blank" rel="noopener">Podbean ↗</a>
+      <a href="https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7" target="_blank" rel="noopener">Spotify ↗</a>
     </nav>
   </div>
 </footer>
@@ -518,8 +518,8 @@
       number: 1,
       title: "Start of Journey",
       description: "The first step on the road. Press play and walk a while with Mohsen as Out of Darkness begins.",
-      audio: "https://mcdn.podbean.com/mf/web/2x9mebmx67gbzf63/episode-a-1.m4a",
-      podbean: "https://www.podbean.com/ew/pb-j46wg-1bda566"
+      audio: "https://audio1.redcircle.com/episodes/28aed165-9f75-4d10-9dfb-594635824201/stream.mp3",
+      listen: "https://open.spotify.com/episode/2ptZ20EyOMcs3JIn7OmiGd"
     }
   ];
 
@@ -562,7 +562,7 @@
           '</div>' +
           '<p class="player-status" role="status" aria-live="polite"></p>' +
           '<div class="ep-links">' +
-            (ep.podbean ? '<a class="open-link" href="' + esc(ep.podbean) + '" target="_blank" rel="noopener">Listen on Podbean ↗</a>' : '') +
+            (ep.listen ? '<a class="open-link" href="' + esc(ep.listen) + '" target="_blank" rel="noopener">Listen on Spotify ↗</a>' : '') +
             '<a class="open-link" href="' + esc(ep.audio) + '" target="_blank" rel="noopener">Open the audio file ↗</a>' +
           '</div>' +
         '</div>' +
@@ -612,7 +612,7 @@
         });
         var p = audio.play();
         if (p && p.catch) p.catch(function(){
-          status.textContent = "The audio couldn't start here — try “Listen on Podbean” below.";
+          status.textContent = "The audio couldn't start here — try “Listen on Spotify” below.";
         });
       } else {
         audio.pause();
@@ -642,7 +642,7 @@
     audio.addEventListener("error", function(){
       setPlayingUI(false);
       if (triedPlay) {
-        status.textContent = "The audio couldn't load here — try “Listen on Podbean” below.";
+        status.textContent = "The audio couldn't load here — try “Listen on Spotify” below.";
       }
     }, true);
     paint();
