@@ -359,6 +359,7 @@
   html[lang="fa"] .more-note, html[lang="fa"] .cover-figure figcaption{font-style:normal}
   html[lang="fa"] .player{direction:ltr} /* keep seek bar + times left-to-right */
   html[lang="fa"] #msg-email{direction:ltr; text-align:left}
+.spotify-embed{border:0;border-radius:12px;margin-top:12px;max-width:100%}
 </style>
 </head>
 <body>
@@ -735,7 +736,8 @@
         title: "آغاز سفر",
         description: "اولین قدم در راه. در اسپاتیفای گوش کنید و مدتی با محسن هم‌قدم شوید، در آغاز «بیرون از تاریکی».",
         audio: "",
-        listen: "https://open.spotify.com/episode/2u8jCK6b2R7mJTigyfUfX7"
+        listen: "https://open.spotify.com/episode/2u8jCK6b2R7mJTigyfUfX7",
+        embed: "https://open.spotify.com/embed/episode/2u8jCK6b2R7mJTigyfUfX7?utm_source=generator&theme=0"
       }
     ]
   };
@@ -803,7 +805,9 @@
           '</div>' +
         '</div>' +
         '<p class="player-status" role="status" aria-live="polite"></p>'
-      ) : "";
+      ) : (ep.embed ? (
+        '<iframe class="spotify-embed" src="' + esc(ep.embed) + '" width="100%" height="152" frameborder="0" allowfullscreen loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="' + esc(ep.title) + '"></iframe>'
+      ) : "");
       var linksHtml = ep.audio ? (
         '<div class="ep-links">' +
           (ep.listen ? '<a class="open-link" href="' + esc(ep.listen) + '" target="_blank" rel="noopener">' + esc(t.listenSpotify) + '</a>' : '') +
