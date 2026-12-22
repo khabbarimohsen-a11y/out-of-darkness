@@ -396,6 +396,7 @@
           <span data-i18n="listenEp1">Listen to Episode 1</span>
         </a>
         <a class="btn btn-ghost" data-show-link data-i18n="allEpisodes" href="https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7" target="_blank" rel="noopener">All episodes on Spotify ↗</a>
+        <a class="btn btn-ghost" data-apple-link data-i18n="appleHero" href="https://podcasts.apple.com/podcast/id6850775423" target="_blank" rel="noopener">All episodes on Apple Podcasts ↗</a>
         <a class="btn btn-ghost" href="#stories" data-i18n="latestStoriesBtn">Latest stories</a>
       </div>
     </div>
@@ -537,6 +538,7 @@
       <a href="#episodes" data-i18n="navEpisodes">Episodes</a>
       <a href="#reach-out" data-i18n="navReach">Reach Out</a>
       <a data-show-link data-i18n="spotifyLink" href="https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7" target="_blank" rel="noopener">Spotify ↗</a>
+      <a data-apple-link data-i18n="appleLink" href="https://podcasts.apple.com/podcast/id6850775423" target="_blank" rel="noopener">Apple Podcasts ↗</a>
     </nav>
   </div>
 </footer>
@@ -560,6 +562,7 @@
       docTitle: "Out of Darkness — a podcast hosted by Mohsen",
       docDesc: "Out of Darkness is a podcast about mental health, recovery, and finding your way toward the light — one honest conversation at a time. Hosted by Mohsen.",
       showUrl: "https://open.spotify.com/show/3QDc4mtH2OTbhbPbBLLrO7",
+      appleUrl: "https://podcasts.apple.com/podcast/id6850775423",
       brandHtml: "OUT OF <span>DARKNESS</span>",
       navWelcome: "Welcome",
       navStories: "Latest Stories",
@@ -571,6 +574,8 @@
       tagline: "Help yourself and get out of darkness. The first step is to accept that you are in the dark.",
       listenEp1: "Listen to Episode 1",
       allEpisodes: "All episodes on Spotify ↗",
+      appleHero: "All episodes on Apple Podcasts ↗",
+      appleLink: "Apple Podcasts ↗",
       latestStoriesBtn: "Latest stories",
       coverCaption: "The road out is walked one step at a time.",
       coverAlt: "Out of Darkness cover art: a lone hooded figure walking through misty mountains toward a golden sunrise",
@@ -640,6 +645,7 @@
       docTitle: "بیرون از تاریکی — پادکستی با اجرای محسن",
       docDesc: "«بیرون از تاریکی» پادکستی دربارهٔ سلامت روان، بهبود و پیدا کردن راه به سوی نور است — هر بار یک گفت‌وگوی صادقانه. با اجرای محسن.",
       showUrl: "https://open.spotify.com/show/7cCLPW5bw1OzAfaUNxilbz",
+      appleUrl: "",
       brandHtml: "بیرون از <span>تاریکی</span>",
       navWelcome: "خوش‌آمدید",
       navStories: "تازه‌ترین داستان‌ها",
@@ -651,6 +657,8 @@
       tagline: "به خودت کمک کن و از تاریکی بیرون بیا. اولین قدم این است که بپذیری در تاریکی هستی.",
       listenEp1: "قسمت ۱ را بشنوید",
       allEpisodes: "همهٔ قسمت‌ها در اسپاتیفای ↖",
+      appleHero: "همه قسمت‌ها در اپل پادکستس ↖",
+      appleLink: "اپل پادکستس ↖",
       latestStoriesBtn: "تازه‌ترین داستان‌ها",
       coverCaption: "راه خروج، قدم‌به‌قدم پیموده می‌شود.",
       coverAlt: "جلد «بیرون از تاریکی»: پیکری تنها با کلاه، در میان کوه‌های مه‌آلود به سوی طلوعی طلایی قدم برمی‌دارد",
@@ -980,6 +988,10 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-show-link]"), function(el){
       el.setAttribute("href", t.showUrl);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-apple-link]"), function(el){
+      if (t.appleUrl) { el.setAttribute("href", t.appleUrl); el.style.display = ""; }
+      else { el.style.display = "none"; }
     });
 
     document.getElementById("lang-en").setAttribute("aria-pressed", String(currentLang === "en"));
